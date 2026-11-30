@@ -140,6 +140,10 @@ export default function HomePage() {
             <p className="text-lg md:text-xl text-white/85 max-w-2xl mx-auto">
               Recurring, deep and move-out cleaning, plus Airbnb turnovers. Same team every visit.
             </p>
+            {/* The first screen had no way to act until 2026-11-30: Clarity showed
+                half of phone visitors and both real desktop visitors never scrolled
+                past it, and the only ZIP box sat at the very bottom of the page. */}
+            <ZipRouter variant="hero" dark />
             <div className="flex flex-col items-center gap-1">
               <div className="flex items-center gap-1">
                 {[...Array(5)].map((_, i) => (
@@ -170,7 +174,7 @@ export default function HomePage() {
             <Suspense fallback={null}>
               <Tiers
                 heading=""
-                subtitle="Pick the plan that fits your home, and we'll handle the rest."
+                subtitle={<>Most homes run <strong className="font-semibold text-charcoal">$140 to $400 per clean</strong>, depending on size and plan. You get a firm quote before any work begins.</>}
               />
             </Suspense>
           </div>

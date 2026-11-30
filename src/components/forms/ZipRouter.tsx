@@ -8,9 +8,11 @@ import { cn } from "@/lib/utils";
 interface ZipRouterProps {
   variant: "hero" | "inline" | "compact";
   className?: string;
+  /** On a dark background (the home hero): lighter error text so it stays readable. */
+  dark?: boolean;
 }
 
-export function ZipRouter({ variant, className }: ZipRouterProps) {
+export function ZipRouter({ variant, className, dark = false }: ZipRouterProps) {
   const router = useRouter();
   const [zip, setZip] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -94,7 +96,7 @@ export function ZipRouter({ variant, className }: ZipRouterProps) {
         </button>
       </form>
 
-      {error && <p className="text-sm text-red-600 mt-2">{error}</p>}
+      {error && <p className={cn("text-sm mt-2", dark ? "text-red-300" : "text-red-600")}>{error}</p>}
     </div>
   );
 }
