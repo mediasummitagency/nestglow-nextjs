@@ -97,7 +97,9 @@ const localBusinessSchema = {
   },
   areaServed: BUSINESS.areaServed.map((a) => ({ "@type": "Place", name: a })),
   priceRange: "$$",
-  foundingDate: "2015",
+  // The company opened in 2026. The "10+ years" on the site is Caroline's own
+  // experience (on and off since 2015-2016), not the business (Lucas, 2026-11-30).
+  foundingDate: "2026",
 };
 
 // ─── Page ─────────────────────────────────────────────────────────────────────
