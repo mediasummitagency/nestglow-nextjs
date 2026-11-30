@@ -40,7 +40,7 @@ export const services: Service[] = [
     title: "Airbnb & Rental Turnovers",
     copy: "Fast, reliable changeovers for Shore short-term rentals.",
     detail:
-      "Between-guest resets with linen handling, restocking and a photo check before the next arrival. Same-day turnovers available through the summer season.",
+      "Between-guest resets, restocking and a photo check before the next arrival, with linen handling as an add-on. Same-day turnovers available through the summer season.",
   },
   {
     icon: Sparkles,
