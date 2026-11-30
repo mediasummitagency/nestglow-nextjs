@@ -30,7 +30,7 @@ export const BUSINESS = {
   smsHref: "sms:+17326140192",
   email: "nestglowco@gmail.com",
   emailHref: "mailto:nestglowco@gmail.com",
-  yearFounded: 2015, // reflects "10+ years of experience"
+  yearFounded: 2026, // the company. Caroline's "10+ years of experience" dates from 2015-2016 (Lucas, 2026-11-30)
   address: {
     // NestGlow is home-based — no public street address for the site
     locality: "Long Branch", // where the business is based (Lucas, 2026-10-09); was Neptune City
