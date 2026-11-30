@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import type React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -9,7 +10,7 @@ import { TIERS, MASTER_ROOMS, MASTER_EXTRAS } from "@/lib/tiers";
 
 interface TiersProps {
   heading?: string;
-  subtitle?: string;
+  subtitle?: React.ReactNode;
   zipOverride?: string;
   townOverride?: string;
   dark?: boolean;
@@ -108,6 +109,14 @@ export default function Tiers({
                   <h3 className="text-[2rem] font-extrabold text-brand mt-[10px]">{tier.name}</h3>
                   <p className="text-base font-semibold text-charcoal mt-[78px]">{tier.tagline}</p>
                   <p className="text-[0.9rem] mt-2 text-charcoal leading-snug">{tier.bestFor}</p>
+                  {/* Phones hide the checklist behind a tap, so the rooms are spelled out
+                      here too. Added 2026-11-30: the most engaged visitor in Clarity went
+                      looking for "what's included" in three places. Desktop shows the
+                      full checklist below already. */}
+                  <p className="md:hidden text-[0.85rem] mt-3 text-charcoal-70 leading-snug">
+                    <span className="font-semibold text-charcoal">Includes: </span>
+                    {[...tier.includedRooms, ...(tier.bonusExtras ?? [])].join(", ")}
+                  </p>
                 </div>
 
                 {/* Divider + checklist + toggle + CTA — floated to bottom */}
@@ -174,7 +183,7 @@ export default function Tiers({
                     onClick={() => setExpandedId(isExpanded ? null : tier.id)}
                     aria-expanded={isExpanded}
                   >
-                    {isExpanded ? "Hide what's included" : "Click to see what's included"}
+                    {isExpanded ? "Hide the checklist" : "Compare the full checklist"}
                     {isExpanded ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
                   </button>
                 </div>
