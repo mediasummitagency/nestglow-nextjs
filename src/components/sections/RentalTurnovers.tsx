@@ -16,10 +16,10 @@ import { PrimaryCta } from "@/components/ui/PrimaryCta";
  * contact form with the turnover service pre-selected.
  *
  * Claims stay inside what the `Airbnb & Rental Turnovers` card in
- * `lib/services.ts` already promises (linen handling, restocking, photo check,
- * same-day in season) — that copy was signed off 2026-08-22. Laundry is
- * deliberately not promised: the parked service page said linens are remade
- * with what the host provides, and nothing has changed that.
+ * `lib/services.ts` already promises (restocking, photo check, same-day in
+ * season) — that copy was signed off 2026-08-22. Linens are an ADD-ON, not
+ * part of the base turnover (Caroline via Lucas, 2026-11-30): never word them
+ * as included. Laundry is not promised.
  */
 const points = [
   {
@@ -30,9 +30,9 @@ const points = [
   },
   {
     icon: BedDouble,
-    title: "Linens, restock, reset",
+    title: "Reset, restock, linens add-on",
     body:
-      "Beds stripped and remade with the linens you provide, towels replaced, kitchen and baths reset, bins out. We run your restock list and flag anything running low before a guest notices.",
+      "Kitchen and baths reset, floors done, bins out. We run your restock list and flag anything running low before a guest notices. Want beds stripped and remade with your linens and towels swapped too? Add it on.",
   },
   {
     icon: Camera,
